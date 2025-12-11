@@ -14,25 +14,17 @@ public class LoggingAspect {
 
     private Logger logger = Logger.getLogger(LoggingAspect.class.getName());
 
-    @Around("execution(* org.example.services.*.*(..))")
-    public Object aspectLog(ProceedingJoinPoint joinPoint) throws Throwable{
+    @Around("@annotation(org.example.annotations.ToLog)")               //weaving aspect pentru metodele notate cu ToLog
+    public void aspectLog(ProceedingJoinPoint joinPoint) throws Throwable{
 
         String methodName = joinPoint.getSignature().getName();
         Object [] arguments = joinPoint.getArgs();
 
         logger.info("Method is: " + methodName + " including: " + arguments);
 
-        Comment comment = new Comment();
-        comment.setText("Cucurigu");
-        comment.setAuthor("Mircea Badea");
+        joinPoint.proceed();
 
-        Object[] newArgs = {comment};
-
-        Object result = joinPoint.proceed(newArgs);
-
-        logger.info("Method executed and returned " + result);
-
-        return "FAILED";
+        logger.info("After method execution ");
     }
 
 }

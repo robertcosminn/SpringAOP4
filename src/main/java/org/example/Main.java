@@ -22,9 +22,11 @@ public class Main {
 
         var service = context.getBean(CommentService.class);
 
-        String value = service.publishComment(comment);
+        service.publishComment(comment);
 
-        logger.info(value);
+        service.deleteComment(comment);
+
+        logger.info("FINAL");
 
     }
 }
